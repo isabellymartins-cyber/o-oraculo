@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Percy Jackson e os Olimpianos — Guia dos Livros</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #210d14; /* Tom escuro de vinho/berinjela do box */
+      color: #f2e9dc;
+      line-height: 1.6;
+    }
+
+    /* Faixa de cor baseada no pôr do sol e cobre do box */
+    .faixa-topo {
+      height: 8px;
+      background: linear-gradient(
+        to right,
+        #e2a84a 0%,
+        #d97324 35%,
+        #9c2c2e 65%,
+        #4a141d 100%
+      );
+    }
+
+    /* Cabeçalho */
+    header {
+      background-color: #14070b;
+      padding: 22px 20px;
+      border-bottom: 2px solid #e2a84a;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 1080px;
+      margin: 0 auto;
+    }
+
+    .topo-flex {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+
+    .logo {
+      text-decoration: none;
+    }
+
+    .logo h1 {
+      font-family: Georgia, serif;
+      color: #ebd182;
+      font-size: 28px;
+      letter-spacing: -0.5px;
+    }
+
+    .logo span {
+      display: block;
+      color: #b87c42;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      margin-top: 4px;
+    }
+
+    nav a {
+      color: #f2e9dc;
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 13px;
+      margin-left: 15px;
+    }
+
+    nav a:hover {
+      color: #ebd182;
+    }
+
+    /* Introdução */
+    .intro {
+      background-color: #3b1419; /* Terracota/vinho escuro */
+      border: 1px solid #73262b;
+      padding: 30px;
+      margin: 30px 0;
+    }
+
+    .intro h2 {
+      font-family: Georgia, serif;
+      color: #ebd182;
+      font-size: 34px;
+      margin-bottom: 12px;
+    }
+
+    .intro p {
+      margin-bottom: 12px;
+      color: #f2e9dc;
+      font-size: 15px;
+    }
+
+    .nota-adaptacao {
+      background-color: #240a0e;
+      border-left: 4px solid #d97324;
+      padding: 10px 15px;
+      font-size: 13.5px;
+      margin-top: 15px;
+      color: #e3c49a;
+    }
+
+    /* Seções do site */
+    section {
+      background-color: #2c1218;
+      border: 1px solid #4a1921;
+      padding: 28px;
+      margin-bottom: 35px;
+    }
+
+    h2 {
+      font-family: Georgia, serif;
+      color: #ebd182;
+      font-size: 24px;
+      margin-bottom: 15px;
+      border-bottom: 1px solid #73262b;
+      padding-bottom: 8px;
+    }
+
+    h3 {
+      font-family: Georgia, serif;
+      color: #e2a84a;
+      font-size: 18px;
+      margin-bottom: 6px;
+    }
+
+    .subtitulo-secao {
+      font-size: 14px;
+      color: #b87c42;
+      margin-bottom: 20px;
+    }
+
+    /* Grade de Livros */
+    .grade-livros {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 15px;
+    }
+
+    .card-livro {
+      background-color: #1a080c;
+      border: 1px solid #4a1921;
+      padding: 14px;
+    }
+
+    .card-livro img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      margin-bottom: 10px;
+      border: 1px solid #5a1e26;
+    }
+
+    .card-livro p {
+      font-size: 13px;
+      color: #d1beaa;
+    }
+
+    /* Seção Especial: Heróis do Olimpo */
+    .herois-olimpiarios {
+      background-color: #3b1419;
+      border: 1px solid #e2a84a;
+      padding: 25px;
+    }
+
+    .herois-olimpiarios h2 {
+      color: #ebd182;
+      border-bottom: 1px solid #b87c42;
+    }
+
+    .grade-herois {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      margin-top: 15px;
+    }
+
+    .card-herois {
+      background-color: #240a0e;
+      border: 1px solid #73262b;
+      padding: 16px;
+    }
+
+    .card-herois p {
+      font-size: 13.5px;
+      color: #e3c49a;
+    }
+
+    /* Personagens */
+    .grade-personagens {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 15px;
+    }
+
+    .card-personagem {
+      background-color: #1a080c;
+      border: 1px solid #4a1921;
+      padding: 15px;
+    }
+
+    .card-personagem img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      margin-bottom: 10px;
+      border: 1px solid #4a1921;
+    }
+
+    .card-personagem p {
+      font-size: 13px;
+      color: #d1beaa;
+    }
+
+    /* Box Completo */
+    .box-destaque {
+      display: flex;
+      gap: 25px;
+      align-items: center;
+      background-color: #3b1419;
+      border: 1px solid #e2a84a;
+      padding: 22px;
+    }
+
+    .box-destaque img {
+      width: 200px;
+      max-width: 100%;
+      border: 1px solid #e2a84a;
+    }
+
+    .box-texto p {
+      margin-bottom: 10px;
+      font-size: 14px;
+      color: #f2e9dc;
+    }
+
+    /* Rodapé */
+    footer {
+      background-color: #14070b;
+      border-top: 2px solid #e2a84a;
+      color: #b87c42;
+      text-align: center;
+      padding: 25px;
+      font-size: 12.5px;
+    }
+
+    @media (max-width: 768px) {
+      .grade-personagens, .grade-herois {
+        grid-template-columns: 1fr;
+      }
+      .box-destaque {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      nav {
+        margin-top: 10px;
+      }
+      nav a {
+        margin-left: 0;
+        margin-right: 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="faixa-topo"></div>
+
+  <header>
+    <div class="container topo-flex">
+      <a class="logo" href="#inicio">
+        <h1>Percy Jackson</h1>
+        <span>O Universo Literário de Rick Riordan</span>
+      </a>
+      <nav>
+        <a href="#saga-principal">A Saga Principal</a>
+        <a href="#herois-olimpianos">Os Heróis do Olimpo</a>
+        <a href="#personagens">Personagens</a>
+        <a href="#box">O Box Completo</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="inicio" class="container">
+
+    <section class="intro">
+      <h2>Percy Jackson e os Olimpianos</h2>
+      <p>A saga literária de Rick Riordan que conquistou leitores ao redor do mundo ao trazer a mitologia grega para o mundo moderno através da história de Percy Jackson, um garoto de 12 anos que descobre ser um semideus filho de Poseidon.</p>
+      <p>Acompanhamos a jornada de Percy no Acampamento Meio-Sangue, suas missões para resgatar artefatos sagrados, enfrentar monstros mitológicos e desvendar profecias que decidem o destino do Monte Olimpo.</p>
+      
+      <div class="nota-adaptacao">
+        <strong>Nota sobre adaptações:</strong> Embora a história tenha inspirado adaptações para o cinema e série de TV, o foco deste guia são os acontecimentos e construções originais presentes nos livros.
+      </div>
+    </section>
+
+    <!-- Saga Principal -->
+    <section id="saga-principal">
+      <h2>A Saga Principal — Os 5 Livros</h2>
+      <p class="subtitulo-secao">A ordem de leitura da primeira coleção que introduziu o universo:</p>
+
+      <div class="grade-livros">
+        <article class="card-livro">
+          <img src="imagens/O Ladrão de Raios.jpg" alt="Capa de O Ladrão de Raios">
+          <h3>1. O Ladrão de Raios</h3>
+          <p>Percy descobre sua verdadeira identidade, é acusado de roubar o raio-mestre de Zeus e parte em missão com Annabeth e Grover para provar sua inocência.</p>
+        </article>
+
+        <article class="card-livro">
+          <img src="imagens/O mar de Monstros.jpg" alt="Capa de O Mar de Monstros">
+          <h3>2. O Mar de Monstros</h3>
+          <p>A árvore protetora do acampamento é envenenada. Percy e seus amigos viajam pelo perigoso Mar de Monstros em busca do Velocino de Ouro.</p>
+        </article>
+
+        <article class="card-livro">
+          <img src="imagens/A maldição do Titã.jpg" alt="Capa de A Maldição do Titã">
+          <h3>3. A Maldição do Titã</h3>
+          <p>Annabeth e a deusa Ártemis são capturadas. Uma nova expedição perigosa é formada para resgatá-las e evitar o despertar dos Titãs.</p>
+        </article>
+
+        <article class="card-livro">
+          <img src="imagens/A Batalha do Labirinto.jpg" alt="Capa de A Batalha do Labirinto">
+          <h3>4. A Batalha do Labirinto</h3>
+          <p>O grupo precisa explorar o perigoso e misterioso Labirinto de Dédalo antes que o exército de Cronos use as passagens para invadir o acampamento.</p>
+        </article>
+
+        <article class="card-livro">
+          <img src="imagens/O Último Olimpiano.jpg" alt="Capa de O Último Olimpiano">
+          <h3>5. O Último Olimpiano</h3>
+          <p>A grande batalha final em Manhattan. Os semideuses defendem o Olimpo contra o avanço das forças de Cronos, cumprindo a Grande Profecia.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Heróis do Olimpo -->
+    <section id="herois-olimpianos" class="herois-olimpiarios">
+      <h2>A Saga Sequência: Os Heróis do Olimpo</h2>
+      <p class="subtitulo-secao">A continuação direta que expande o universo com novos semideuses e a mitologia romana:</p>
+
+      <div class="grade-herois">
+        <div class="card-herois">
+          <h3>A Nova Profecia dos Sete</h3>
+          <p>Em cinco novos volumes (<em>O Herói Perdido, O Filho de Netuno, A Marca de Atena, A Casa de Hades e O Sangue do Olimpo</em>), a história se conecta à mitologia romana e ao Acampamento Júpiter.</p>
+        </div>
+        <div class="card-herois">
+          <h3>Novos Desafios</h3>
+          <p>Sete semideuses gregos e romanos precisam se unir a bordo do navio Argo II para deter o despertar da deusa da terra, Gaia, antes que o mundo seja destruído.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Personagens -->
+    <section id="personagens">
+      <h2>Personagens Principais</h2>
+      <p class="subtitulo-secao">Os heróis que lideram as maiores missões da história:</p>
+
+      <div class="grade-personagens">
+        <article class="card-personagem">
+          <img src="imagens/Percy Jackson.jpg" alt="Percy Jackson">
+          <h3>Percy Jackson</h3>
+          <p>Filho de Poseidon. Controla a água, usa a espada Contracorrente e é conhecido por sua lealdade implacável aos amigos.</p>
+        </article>
+
+        <article class="card-personagem">
+          <img src="imagens/Annabeth Chase.jpg" alt="Annabeth Chase">
+          <h3>Annabeth Chase</h3>
+          <p>Filha de Atena. Estrategista genial, possui um boné de invisibilidade e lidera o planejamento de batalhas.</p>
+        </article>
+
+        <article class="card-personagem">
+          <img src="imagens/Grover Underwood.jpg" alt="Grover Underwood">
+          <h3>Grover Underwood</h3>
+          <p>Um sátiro protetor. Amigo leal de Percy, apaixonado pela natureza e que busca o deus perdido Pã.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- O Box -->
+    <section id="box">
+      <h2>O Box da Série Completa</h2>
+      <div class="box-destaque">
+        <img src="imagens/Box Percy Jackson e os olimpianos.jpg" alt="Box da Série Completa de Percy Jackson">
+        <div class="box-texto">
+          <h3>Coleção Completa dos Livros</h3>
+          <p>O box reúne todos os 5 livros da saga original de Percy Jackson e os Olimpianos com a nova arte de capa baseada no Pégaso e na lua cheia.</p>
+         
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>Percy Jackson e os Olimpianos — Projeto escolar em HTML e CSS de um único arquivo.</p>
+    </div>
+  </footer>
+
+</body>
+</html>
